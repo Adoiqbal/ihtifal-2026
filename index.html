@@ -238,6 +238,11 @@ h3.sect{font-family:var(--f-script);font-weight:400;color:var(--gold-d);font-siz
 .rcard:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--gold);border-top-color:var(--maroon)}
 .rcard:active{transform:translateY(0)}
 .rcard .frame{width:100%}
+.cards.kelas{grid-template-columns:1fr;margin-bottom:18px}
+.rcard.wide .frame{border-radius:10px}
+.rcard.wide .ph{aspect-ratio:3/2}
+.rcard.wide .ph .mono{font-size:5rem}
+.rcard.wide .nm{font-size:1.15rem}
 .rcard .cat{font-family:var(--f-caps);font-size:.74rem;letter-spacing:.1em;color:var(--gold-d);line-height:1.35}
 .rcard .nm{font-weight:700;color:var(--maroon);line-height:1.25;font-size:.95rem;overflow-wrap:anywhere}
 
@@ -711,15 +716,8 @@ h3.sect{font-family:var(--f-script);font-weight:400;color:var(--gold-d);font-siz
             <details class="acc" name="anugerah" id="acc-khas">
               <summary><span class="acc-t">Anugerah Khas</span><span class="acc-n">6 anugerah</span><i class="acc-ic" aria-hidden="true"></i></summary>
               <div class="acc-b">
-                <p class="lead">Penerima anugerah khas akan diumumkan pada hari majlis. Nantikan kejutannya!</p>
-                <div class="sealed">
-                  <div class="env"><div><div class="seal">E</div><b>Anugerah Kelas Terbaik</b><small>Diumumkan pada hari majlis</small></div></div>
-                  <div class="env"><div><div class="seal">E</div><b>Anugerah Tokoh Kokurikulum (Lelaki)</b><small>Diumumkan pada hari majlis</small></div></div>
-                  <div class="env"><div><div class="seal">E</div><b>Anugerah Tokoh Kokurikulum (Perempuan)</b><small>Diumumkan pada hari majlis</small></div></div>
-                  <div class="env"><div><div class="seal">E</div><b>Anugerah Tokoh Pelajar Mithali</b><small>Diumumkan pada hari majlis</small></div></div>
-                  <div class="env"><div><div class="seal">E</div><b>Anugerah Tokoh Hijrah (Lelaki)</b><small>Diumumkan pada hari majlis</small></div></div>
-                  <div class="env"><div><div class="seal">E</div><b>Anugerah Tokoh Hijrah (Perempuan)</b><small>Diumumkan pada hari majlis</small></div></div>
-                </div>
+                <div class="cards kelas" id="khasKelas"></div>
+                <div class="cards" id="khasTokoh"></div>
               </div>
             </details>
           </div>
@@ -882,6 +880,15 @@ var SUBJEK=[
  ['Hafazan',{1:'AAIRA ALISHA BINTI AIZAD AL-BAKRI',2:'MUHAMMAD FARIS HERMANTO',3:'ZARA MARISSA BINTI YAZIDULHAFIZ',4:'MUHAMAD HAZIM BIN IRWAN',5:'MUHAMMAD AYDEN NUFAEL BIN MOHD HASROL HANIF',6:'MUHAMMAD KHALISH BIN MOHD KHAIRI'}]
 ];
 var GRADUASI=['AYRA MARDHIAH BINTI MOHAMMAD SAIFUL ADLI','KAYSHA EILIYA BINTI MOHAMAD SYAKIR','MUHAMMAD AHNAF NUFAIL BIN AMIRUL AKMAL','SYED UMAR ARSYAD BIN SYED AHMAD ASYRAF'];
+/* Anugerah Khas EHSAN (dibuka sebelum majlis). p = kunci gambar dalam img/p-<kunci>.jpg (null = tiada gambar lagi) */
+var KHAS_EHSAN=[
+ {a:'Anugerah Kelas Terbaik',n:'KELAS 3 EHSAN',d:'Anugerah Khas EHSAN',p:null,m:'3',wide:true},
+ {a:'Anugerah Tokoh Kokurikulum (Lelaki)',n:'DHANI RAYQAL BIN SHUKRI',d:'Tahun 6 · Anugerah Khas EHSAN',p:null},
+ {a:'Anugerah Tokoh Kokurikulum (Perempuan)',n:'NUR ZAHRA DELISYA BINTI NOR AZLI',d:'Tahun 6 · Anugerah Khas EHSAN',p:'nurzahra'},
+ {a:'Anugerah Tokoh Pelajar Mithali',n:'AMMAR MALIK BIN ADZMAN',d:'Tahun 6 · Anugerah Khas EHSAN',p:null},
+ {a:'Anugerah Tokoh Hijrah (Lelaki)',n:'WAN ADAM HAZIM BIN MUHAMAD ARIS',d:'Tahun 6 · Anugerah Khas EHSAN',p:null},
+ {a:'Anugerah Tokoh Hijrah (Perempuan)',n:'AISYAH AYRA BINTI ADZMAN',d:'Tahun 4 · Anugerah Khas EHSAN',p:'aisyah'}
+];
 var GRADUASI_T6=['NUR ZAHRA DELISYA BINTI NOR AZLI','NUR FATHIA AMANDA BINTI MOHD FADHIL','MARIYYA SUMAYYAH BINTI MOHD NAUFAL','AMMAR MALIK BIN ADZMAN','MUHAMMAD KHALISH BIN MOHD KHAIRI','DHANI RAYQAL BIN SHUKRI','IMAN WAFIY UWAIS BIN MUHAMMAD REDZUWAN','FARIZ ZURKARNAIN BIN SYAHRIL IZEHAM'];
 var TERBAIK_PRA=[
  ['Anugerah Potensi Cemerlang','KAYSHA EILIYA BINTI MOHAMAD SYAKIR','kaysha'],
@@ -946,14 +953,15 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 
 /* Rekod tunggal untuk setiap anugerah: {n:nama, a:anugerah, d:butiran, p:gambar|null} */
 var REC=[];
-function add(n,a,d,p,sc){REC.push({n:n,a:a,d:d,p:p||null,s:sc||'EHSAN'});return REC.length-1}
-var IDX={ked:{},sub:{},grad:[],grad6:[],pra:[],sah:[],smSah:[],smHuf:[],smGrad:[],smHad:[]};
+function add(n,a,d,p,sc,m){REC.push({n:n,a:a,d:d,p:p||null,s:sc||'EHSAN',m:m||null});return REC.length-1}
+var IDX={ked:{},sub:{},grad:[],grad6:[],pra:[],sah:[],khas:[],smSah:[],smHuf:[],smGrad:[],smHad:[]};
 Object.keys(KEDUDUKAN).forEach(function(k){IDX.ked[k]=KEDUDUKAN[k].map(function(n,i){return add(n,'Anugerah Kedudukan dalam Kelas','Tempat '+POS[i]+' · '+lvlName(k))})});
 SUBJEK.forEach(function(s){Object.keys(s[1]).forEach(function(t){(IDX.sub[t]=IDX.sub[t]||[]).push(add(s[1][t],'Anugerah Mata Pelajaran Terbaik',s[0]+' · Tahun '+t))})});
 GRADUASI.forEach(function(n){IDX.grad.push(add(n,'Anugerah Graduasi Murid Prasekolah','Prasekolah EHSAN'))});
 GRADUASI_T6.forEach(function(n){IDX.grad6.push(add(n,'Anugerah Graduasi Pelajar Tahun 6 & PSRA','Tahun 6 EHSAN'))});
 TERBAIK_PRA.forEach(function(x){IDX.pra.push(add(x[1],x[0],'Anugerah Terbaik Prasekolah',x[2]))});
 SAHSIAH.forEach(function(x){IDX.sah.push(add(x[0],'Anugerah Sahsiah Murid (QR)',x[2]+' · EHSAN',x[1]))});
+KHAS_EHSAN.forEach(function(x){IDX.khas.push(add(x.n,x.a,x.d,x.p,'EHSAN',x.m))});
 Object.keys(SM_KEDUDUKAN).forEach(function(k){IDX.ked[k]=SM_KEDUDUKAN[k].map(function(n,i){return add(n,'Anugerah Kedudukan dalam Kelas','Tempat '+POS[i]+' · '+lvlName(k),null,'SMIIPSU')})});
 SM_SUBJEK.forEach(function(x){Object.keys(x[1]).forEach(function(t){(IDX.sub[t]=IDX.sub[t]||[]).push(add(x[1][t],'Anugerah Mata Pelajaran Terbaik',x[0]+' · '+lvlName(t),null,'SMIIPSU'))})});
 SM_SAHSIAH.forEach(function(x){IDX.smSah.push(add(x[0],'Anugerah Sahsiah Murid (QR)','Kategori '+x[1]+' · SMIIPSU',null,'SMIIPSU'))});
@@ -964,7 +972,7 @@ var SCHOOL_NAME={EHSAN:'EHSAN Integrated School',SMIIPSU:'SMIIPSU'};
 
 /* Komponen gambar: crop ikut titik fokus, atau object-fit:cover sebagai asas */
 function photoHTML(r,lazy){
-  if(!r.p)return '<div class="mono" aria-hidden="true">'+esc(initial(r.n))+'</div>';
+  if(!r.p)return '<div class="mono" aria-hidden="true">'+esc(r.m||initial(r.n))+'</div>';
   var f=PHOTO_FOCUS[r.p],L=lazy?' loading="lazy"':'';
   if(!f)return '<img class="fit" src="img/p-'+r.p+'.jpg" alt="'+esc(r.n)+'"'+L+'>';
   return '<img class="crop" src="img/p-'+r.p+'.jpg" alt="'+esc(r.n)+'"'+L+' style="--x:'+f.x+';--y:'+f.y+';--w:'+f.w+';--h:'+f.h+'">';
@@ -1010,6 +1018,8 @@ document.getElementById('smHuffaz').innerHTML=IDX.smHuf.map(function(ri){return 
 document.getElementById('cntSmHuffaz').textContent=IDX.smHuf.length+' penerima';
 document.getElementById('smHadir').innerHTML=IDX.smHad.map(function(ri){return '<button type="button" class="subj" data-rec="'+ri+'"><div class="sj">Kehadiran Terbaik</div><div class="nm">'+esc(REC[ri].n)+'</div></button>'}).join('');
 document.getElementById('cntSmHadir').textContent=IDX.smHad.length+' penerima';
+document.getElementById('khasKelas').innerHTML=IDX.khas.filter(function(ri,i){return KHAS_EHSAN[i].wide}).map(function(ri){return recipientCard(ri,REC[ri].a.replace('Anugerah ','')).replace('class="rcard"','class="rcard wide"')}).join('');
+document.getElementById('khasTokoh').innerHTML=IDX.khas.filter(function(ri,i){return !KHAS_EHSAN[i].wide}).map(function(ri){return recipientCard(ri,REC[ri].a.replace('Anugerah ',''))}).join('');
 document.getElementById('sahsiah').innerHTML=IDX.sah.map(function(ri){return recipientCard(ri,REC[ri].d.split(' · ')[0])}).join('');
 document.getElementById('cntSahsiah').textContent=IDX.sah.length+' penerima';
 
