@@ -985,6 +985,9 @@ var SUBJEK=[
 ];
 var GRADUASI=['AYRA MARDHIAH BINTI MOHAMMAD SAIFUL ADLI','KAYSHA EILIYA BINTI MOHAMAD SYAKIR','MUHAMMAD AHNAF NUFAIL BIN AMIRUL AKMAL','SYED UMAR ARSYAD BIN SYED AHMAD ASYRAF'];
 /* Anugerah Khas EHSAN (dibuka sebelum majlis). p = kunci gambar dalam img/p-<kunci>.jpg (null = tiada gambar lagi) */
+/* SUIS PAPARAN — tukar kepada true untuk membuka. Data di bawah kekal tersimpan.
+   khasEhsan: Anugerah Khas EHSAN (Tokoh & Kelas Terbaik); sahsiahEhsan: Anugerah Sahsiah Murid (QR) EHSAN */
+var BUKA={khasEhsan:false,sahsiahEhsan:false};
 var KHAS_EHSAN=[
  {a:'Anugerah Kelas Terbaik',n:'KELAS 3 EHSAN',d:'Anugerah Khas EHSAN',p:'khas-kelas',m:'3',wide:true},
  {a:'Anugerah Tokoh Kokurikulum (Lelaki)',n:'DHANI RAYQAL BIN SHUKRI',d:'Tahun 6 · Anugerah Khas EHSAN',p:'tokoh-koko-l'},
@@ -1064,8 +1067,8 @@ SUBJEK.forEach(function(s){Object.keys(s[1]).forEach(function(t){(IDX.sub[t]=IDX
 GRADUASI.forEach(function(n){IDX.grad.push(add(n,'Anugerah Graduasi Murid Prasekolah','Prasekolah EHSAN'))});
 GRADUASI_T6.forEach(function(n){IDX.grad6.push(add(n,'Anugerah Graduasi Pelajar Tahun 6 & PSRA','Tahun 6 EHSAN'))});
 TERBAIK_PRA.forEach(function(x){IDX.pra.push(add(x[1],x[0],'Anugerah Terbaik Prasekolah',x[2]))});
-SAHSIAH.forEach(function(x){IDX.sah.push(add(x[0],'Anugerah Sahsiah Murid (QR)',x[2]+' · EHSAN',x[1]))});
-KHAS_EHSAN.forEach(function(x){IDX.khas.push(add(x.n,x.a,x.d,x.p,'EHSAN',x.m))});
+SAHSIAH.forEach(function(x){var i=add(x[0],'Anugerah Sahsiah Murid (QR)',x[2]+' · EHSAN',x[1]);REC[i].h=!BUKA.sahsiahEhsan;IDX.sah.push(i)});
+KHAS_EHSAN.forEach(function(x){var i=add(x.n,x.a,x.d,x.p,'EHSAN',x.m);REC[i].h=!BUKA.khasEhsan;IDX.khas.push(i)});
 Object.keys(SM_KEDUDUKAN).forEach(function(k){IDX.ked[k]=SM_KEDUDUKAN[k].map(function(n,i){return add(n,'Anugerah Kedudukan dalam Kelas','Tempat '+POS[i]+' · '+lvlName(k),null,'SMIIPSU')})});
 SM_SUBJEK.forEach(function(x){Object.keys(x[1]).forEach(function(t){(IDX.sub[t]=IDX.sub[t]||[]).push(add(x[1][t],'Anugerah Mata Pelajaran Terbaik',x[0]+' · '+lvlName(t),null,'SMIIPSU'))})});
 SM_SAHSIAH.forEach(function(x){IDX.smSah.push(add(x[0],'Anugerah Sahsiah Murid (QR)','Kategori '+x[1]+' · SMIIPSU',null,'SMIIPSU'))});
@@ -1122,10 +1125,21 @@ document.getElementById('smHuffaz').innerHTML=IDX.smHuf.map(function(ri){return 
 document.getElementById('cntSmHuffaz').textContent=IDX.smHuf.length+' penerima';
 document.getElementById('smHadir').innerHTML=IDX.smHad.map(function(ri){return '<button type="button" class="subj" data-rec="'+ri+'"><div class="sj">Kehadiran Terbaik</div><div class="nm">'+esc(REC[ri].n)+'</div></button>'}).join('');
 document.getElementById('cntSmHadir').textContent=IDX.smHad.length+' penerima';
-document.getElementById('khasPrime').innerHTML=IDX.khas.filter(function(ri,i){return KHAS_EHSAN[i].feature}).map(function(ri){return recipientCard(ri,REC[ri].a.replace('Anugerah ','')).replace('class="rcard"','class="rcard prime"')}).join('');
-document.getElementById('khasKelas').innerHTML=IDX.khas.filter(function(ri,i){return KHAS_EHSAN[i].wide}).map(function(ri){return recipientCard(ri,REC[ri].a.replace('Anugerah ','')).replace('class="rcard"','class="rcard wide"')}).join('');
-document.getElementById('khasTokoh').innerHTML=IDX.khas.filter(function(ri,i){return !KHAS_EHSAN[i].wide&&!KHAS_EHSAN[i].feature}).map(function(ri){return recipientCard(ri,REC[ri].a.replace('Anugerah ',''))}).join('');
-document.getElementById('sahsiah').innerHTML=IDX.sah.map(function(ri){return recipientCard(ri,REC[ri].d.split(' · ')[0])}).join('');
+function sealedHTML(titles,seal){return '<div class="sealed">'+titles.map(function(t){return '<div class="env"><div><div class="seal">'+seal+'</div><b>'+esc(t)+'</b><small>Diumumkan pada hari majlis</small></div></div>'}).join('')+'</div>'}
+if(BUKA.khasEhsan){
+  document.getElementById('khasPrime').innerHTML=IDX.khas.filter(function(ri,i){return KHAS_EHSAN[i].feature}).map(function(ri){return recipientCard(ri,REC[ri].a.replace('Anugerah ','')).replace('class="rcard"','class="rcard prime"')}).join('');
+  document.getElementById('khasKelas').innerHTML=IDX.khas.filter(function(ri,i){return KHAS_EHSAN[i].wide}).map(function(ri){return recipientCard(ri,REC[ri].a.replace('Anugerah ','')).replace('class="rcard"','class="rcard wide"')}).join('');
+  document.getElementById('khasTokoh').innerHTML=IDX.khas.filter(function(ri,i){return !KHAS_EHSAN[i].wide&&!KHAS_EHSAN[i].feature}).map(function(ri){return recipientCard(ri,REC[ri].a.replace('Anugerah ',''))}).join('');
+}else{
+  document.getElementById('khasPrime').innerHTML='<p class="lead">Penerima anugerah khas akan diumumkan pada hari majlis. Nantikan kejutannya!</p>';
+  document.getElementById('khasKelas').innerHTML='';
+  document.getElementById('khasTokoh').outerHTML=sealedHTML(KHAS_EHSAN.map(function(x){return x.a}),'E');
+}
+if(BUKA.sahsiahEhsan){
+  document.getElementById('sahsiah').innerHTML=IDX.sah.map(function(ri){return recipientCard(ri,REC[ri].d.split(' · ')[0])}).join('');
+}else{
+  document.getElementById('sahsiah').outerHTML='<p class="lead">Penerima Anugerah Sahsiah Murid (QR) akan diumumkan pada hari majlis.</p>'+sealedHTML(SAHSIAH.map(function(x){return 'Sahsiah Murid (QR) · '+x[2]}),'E');
+}
 document.getElementById('cntSahsiah').textContent=IDX.sah.length+' penerima';
 
 var ACCS=[].slice.call(document.querySelectorAll('details.acc'));
@@ -1175,6 +1189,7 @@ function search(){
   if(v.replace(/\s/g,'').length<3||!qt.length){res.innerHTML='';setState(v?'Taip sekurang-kurangnya 3 huruf.':'Taip nama untuk mula mencari.');return}
   var groups={},order=[];
   REC.forEach(function(r,i){
+    if(r.h)return;
     var nt=toks(r.n),j=nt.join(' ');
     if(!qt.every(function(t){return nt.some(function(w){return w.indexOf(t)===0})||j.indexOf(t)>=0}))return;
     var k=j;
