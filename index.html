@@ -240,7 +240,7 @@ h3.sect{font-family:var(--f-script);font-weight:400;color:var(--gold-d);font-siz
 .rcard .frame{width:100%}
 .cards.kelas{grid-template-columns:1fr;margin-bottom:18px}
 .rcard.wide .frame{border-radius:10px}
-.rcard.wide .ph{aspect-ratio:3/2}
+.rcard.wide .ph{aspect-ratio:5/4}
 .rcard.wide .ph .mono{font-size:5rem}
 .rcard.wide .nm{font-size:1.15rem}
 .rcard .cat{font-family:var(--f-caps);font-size:.74rem;letter-spacing:.1em;color:var(--gold-d);line-height:1.35}
@@ -536,7 +536,7 @@ h3.sect{font-family:var(--f-script);font-weight:400;color:var(--gold-d);font-siz
         <p>Sekian, wabillahit taufiq wal hidayah.<br>Wassalamualaikum w.b.t.</p>
       </div>
       <aside class="portrait">
-        <div class="frame pop"><div class="ph"><img class="crop" src="img/rahayu.jpg" alt="Puan Hajah Rahayu binti Norbir" style="--x:0.1676;--y:0.0;--w:0.6406;--h:0.7709"></div></div>
+        <div class="frame pop"><div class="ph"><img class="fit" src="img/rahayu.jpg" alt="Puan Hajah Rahayu binti Norbir" width="800" height="1000"></div></div>
         <div class="sign"><b>Puan Hajah Rahayu binti Norbir</b><span>Ahli Lembaga Pengarah<br>SMIIPSU &amp; EHSAN</span></div>
       </aside>
     </div>
@@ -598,7 +598,7 @@ h3.sect{font-family:var(--f-script);font-weight:400;color:var(--gold-d);font-siz
         <li>Anugerah Kehadiran Terbaik (SMIIPSU)</li>
         <li>Anugerah Huffaz Milenia SMIIPSU</li></ul>
         <h4>Anugerah Khas EHSAN – Guru Besar</h4><ul>
-        <li>Anugerah Kelas Terbaik</li><li>Anugerah Tokoh Kokurikulum</li><li>Anugerah Tokoh Pelajar Mithali</li><li>Anugerah Tokoh Hijrah</li></ul>
+        <li>Anugerah Kelas Terbaik</li><li>Anugerah Tokoh Kokurikulum</li><li>Anugerah Tokoh Pelajar</li><li>Anugerah Tokoh Hijrah</li></ul>
         <h4>Anugerah Khas SMIIPSU – Pengetua</h4><ul>
         <li>Anugerah Kelas Terbaik</li><li>Anugerah Tokoh Kokurikulum</li><li>Anugerah Tokoh Pelajar Mithali</li><li>Anugerah The Walking Quran</li></ul></div></li>
       <li class="slot"><time>11.15<br>Pagi</time><div><ul>
@@ -882,11 +882,11 @@ var SUBJEK=[
 var GRADUASI=['AYRA MARDHIAH BINTI MOHAMMAD SAIFUL ADLI','KAYSHA EILIYA BINTI MOHAMAD SYAKIR','MUHAMMAD AHNAF NUFAIL BIN AMIRUL AKMAL','SYED UMAR ARSYAD BIN SYED AHMAD ASYRAF'];
 /* Anugerah Khas EHSAN (dibuka sebelum majlis). p = kunci gambar dalam img/p-<kunci>.jpg (null = tiada gambar lagi) */
 var KHAS_EHSAN=[
- {a:'Anugerah Kelas Terbaik',n:'KELAS 3 EHSAN',d:'Anugerah Khas EHSAN',p:null,m:'3',wide:true},
- {a:'Anugerah Tokoh Kokurikulum (Lelaki)',n:'DHANI RAYQAL BIN SHUKRI',d:'Tahun 6 · Anugerah Khas EHSAN',p:null},
+ {a:'Anugerah Kelas Terbaik',n:'KELAS 3 EHSAN',d:'Anugerah Khas EHSAN',p:'khas-kelas',m:'3',wide:true},
+ {a:'Anugerah Tokoh Kokurikulum (Lelaki)',n:'DHANI RAYQAL BIN SHUKRI',d:'Tahun 6 · Anugerah Khas EHSAN',p:'tokoh-koko-l'},
  {a:'Anugerah Tokoh Kokurikulum (Perempuan)',n:'NUR ZAHRA DELISYA BINTI NOR AZLI',d:'Tahun 6 · Anugerah Khas EHSAN',p:'nurzahra'},
- {a:'Anugerah Tokoh Pelajar Mithali',n:'AMMAR MALIK BIN ADZMAN',d:'Tahun 6 · Anugerah Khas EHSAN',p:null},
- {a:'Anugerah Tokoh Hijrah (Lelaki)',n:'WAN ADAM HAZIM BIN MUHAMAD ARIS',d:'Tahun 6 · Anugerah Khas EHSAN',p:null},
+ {a:'Anugerah Tokoh Pelajar',n:'AMMAR MALIK BIN ADZMAN',d:'Tahun 6 · Anugerah Khas EHSAN',p:'tokoh-mithali'},
+ {a:'Anugerah Tokoh Hijrah (Lelaki)',n:'WAN ADAM HAZIM BIN MUHAMAD ARIS',d:'Tahun 6 · Anugerah Khas EHSAN',p:'tokoh-hijrah-l'},
  {a:'Anugerah Tokoh Hijrah (Perempuan)',n:'AISYAH AYRA BINTI ADZMAN',d:'Tahun 4 · Anugerah Khas EHSAN',p:'aisyah'}
 ];
 var GRADUASI_T6=['NUR ZAHRA DELISYA BINTI NOR AZLI','NUR FATHIA AMANDA BINTI MOHD FADHIL','MARIYYA SUMAYYAH BINTI MOHD NAUFAL','AMMAR MALIK BIN ADZMAN','MUHAMMAD KHALISH BIN MOHD KHAIRI','DHANI RAYQAL BIN SHUKRI','IMAN WAFIY UWAIS BIN MUHAMMAD REDZUWAN','FARIZ ZURKARNAIN BIN SYAHRIL IZEHAM'];
