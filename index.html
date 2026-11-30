@@ -279,6 +279,11 @@ h3.sect{font-family:var(--f-script);font-weight:400;color:var(--gold-d);font-siz
 .acc-b{padding:6px 16px 20px}
 .acc-b h3.sect:first-child{margin-top:12px}
 .aw-panel.batik .acc{background:var(--ivory)}
+/* RSVP */
+.rsvp-band{background:var(--ivory)}
+.rsvp-seal{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:url(img/batik-tile.jpg) 0 0/90px,var(--maroon);box-shadow:0 0 0 2px var(--gold),0 0 0 7px rgba(196,150,62,.18),0 12px 26px rgba(61,18,24,.25)}
+.rsvp-seal span{font-family:var(--f-caps);font-weight:600;font-size:1.25rem;letter-spacing:.2em;color:#fff4d8;padding-left:.2em}
+.rsvp-note{font-size:.88rem;font-style:italic;margin-top:10px!important}
 /* Muat turun buku program (PDF) */
 .dl-band{position:relative;background:var(--ivory-2);padding-block:56px;border-top:1px solid var(--line)}
 .dl-band>.wrap{padding-left:max(44px,env(safe-area-inset-left,0px));padding-right:max(44px,env(safe-area-inset-right,0px))}
@@ -471,6 +476,7 @@ h3.sect{font-family:var(--f-script);font-weight:400;color:var(--gold-d);font-siz
       <div class="ctas h-in">
         <a class="cta primary" href="#sekapur">Buku Program</a>
         <a class="cta outline" href="#penerima">Senarai Penerima</a>
+        <a class="cta outline" href="#rsvp">Sahkan Kehadiran</a>
       </div>
       <a class="cta-dl h-in" href="#muat-turun">↓ Muat turun buku program (PDF)</a>
     </div>
@@ -512,6 +518,7 @@ h3.sect{font-family:var(--f-script);font-weight:400;color:var(--gold-d);font-siz
     <li><a href="#objektif">Objektif</a></li>
     <li><a href="#jawatankuasa">Jawatankuasa</a></li>
     <li><a href="#penerima">Penerima Anugerah</a></li>
+    <li><a href="#rsvp">RSVP</a></li>
     <li><a href="#muat-turun">Buku Program (PDF)</a></li>
   </ul></div>
 </nav>
@@ -774,6 +781,23 @@ h3.sect{font-family:var(--f-script);font-weight:400;color:var(--gold-d);font-siz
           </div>
         </div>
       </section>
+    </div>
+  </div>
+</section>
+<!-- ================= RSVP ================= -->
+<section class="dl-band rsvp-band" id="rsvp" aria-labelledby="rsvpTtl">
+  <div class="wrap">
+    <div class="dl">
+      <div class="rsvp-seal" aria-hidden="true"><span>RSVP</span></div>
+      <div>
+        <h2 id="rsvpTtl">Sahkan Kehadiran</h2>
+        <p>Ibu bapa dan penjaga dijemput mengesahkan kehadiran ke Majlis Anugerah Kecemerlangan dan Graduasi SMIIPSU | EHSAN 2026 melalui borang ringkas di bawah.</p>
+        <div class="dl-meta">Jumaat, 4 Disember 2026 · Dewan Kuliah 500, UiTM Puncak Alam</div>
+        <div class="dl-acts">
+          <a class="cta primary" href="https://forms.gle/vVwYWh5VPsJozAzLA" target="_blank" rel="noopener">Isi Borang RSVP</a>
+        </div>
+        <p class="rsvp-note">Borang dibuka di Google Forms dalam tab baharu.</p>
+      </div>
     </div>
   </div>
 </section>
