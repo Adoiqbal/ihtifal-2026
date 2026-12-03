@@ -514,7 +514,7 @@ h3.sect{font-family:var(--f-script);font-weight:400;color:var(--gold-d);font-siz
         <a class="cta outline" href="#penerima">Senarai Penerima</a>
         <a class="cta outline" href="#rsvp">Sahkan Kehadiran</a>
       </div>
-      <a class="cta-dl h-in" href="#muat-turun">↓ Muat turun buku program (PDF)</a>
+      <a class="cta-dl h-in" href="#muat-turun">Lihat buku program digital</a>
     </div>
     <div class="status" aria-live="polite">
       <div class="status-lbl" id="stLabel">Menuju hari majlis</div>
@@ -556,7 +556,7 @@ h3.sect{font-family:var(--f-script);font-weight:400;color:var(--gold-d);font-siz
     <li><a href="#penerima">Penerima Anugerah</a></li>
     <li><a href="#apresiasi">Apresiasi</a></li>
     <li><a href="#rsvp">RSVP</a></li>
-    <li><a href="#muat-turun">Buku Program (PDF)</a></li>
+    <li><a href="#muat-turun">Buku Program</a></li>
   </ul></div>
 </nav>
 
@@ -877,11 +877,11 @@ h3.sect{font-family:var(--f-script);font-weight:400;color:var(--gold-d);font-siz
       <div class="book" aria-hidden="true"><div><b>Buku Program</b><small>Ihtifal 2026</small></div></div>
       <div>
         <h2 id="dlTtl">Buku Program Digital</h2>
-        <p>Muat turun buku program Majlis Anugerah Kecemerlangan dan Graduasi SMIIPSU | EHSAN 2026 dalam format PDF untuk disimpan atau dikongsi.</p>
+        <p>Baca buku program Majlis Anugerah Kecemerlangan dan Graduasi SMIIPSU | EHSAN 2026 secara digital di telefon atau komputer.</p>
         <div class="dl-meta" id="dlMeta">Menyemak fail…</div>
         <div class="dl-acts">
-          <a class="cta primary" id="dlBtn" href="#muat-turun" aria-disabled="true">Muat Turun PDF</a>
-          <a class="cta outline" id="dlView" href="#muat-turun" target="_blank" rel="noopener" aria-disabled="true">Buka</a>
+          <a class="cta primary" id="dlRead" href="https://canva.link/y6sp1z0nl9nsbz1" target="_blank" rel="noopener">Lihat Buku Program</a>
+          <a class="cta outline" id="dlBtn" href="#muat-turun" aria-disabled="true">Muat Turun PDF</a>
         </div>
       </div>
     </div>
@@ -1515,19 +1515,19 @@ function silk(cv){
 [].forEach.call(document.querySelectorAll('canvas.silk'),silk);
 
 /* ================= BUKU PROGRAM (PDF) =================
-   Letak fail PDF di laluan PROGRAM_PDF (folder pdf/ dalam repo). Butang muat turun
-   aktif secara automatik bila fail wujud. */
+   Butang 'Lihat Buku Program' membuka paparan Canva. Letak fail PDF di laluan PROGRAM_PDF
+   (folder pdf/ dalam repo); butang 'Muat Turun PDF' muncul secara automatik bila fail wujud. */
 var PROGRAM_PDF='pdf/buku-program-ihtifal-2026.pdf';
 (function(){
-  var btn=document.getElementById('dlBtn'),view=document.getElementById('dlView'),meta=document.getElementById('dlMeta');
-  function notYet(){meta.textContent='Buku program PDF akan dimuat naik tidak lama lagi.'}
+  var btn=document.getElementById('dlBtn'),meta=document.getElementById('dlMeta');
+  function notYet(){meta.textContent='Dibuka di Canva dalam tab baharu';btn.hidden=true}
   if(!window.fetch){notYet();return}
   fetch(PROGRAM_PDF,{method:'HEAD',cache:'no-store'}).then(function(r){
     if(!r.ok)return notYet();
     var n=+r.headers.get('content-length')||0;
-    btn.href=view.href=PROGRAM_PDF;btn.setAttribute('download','Buku-Program-Ihtifal-2026.pdf');
-    btn.removeAttribute('aria-disabled');view.removeAttribute('aria-disabled');
-    meta.textContent='PDF'+(n?' · '+(n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'):'');
+    btn.href=PROGRAM_PDF;btn.setAttribute('download','Buku-Program-Ihtifal-2026.pdf');
+    btn.removeAttribute('aria-disabled');
+    meta.textContent='Lihat di Canva atau muat turun PDF'+(n?' · '+(n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'):'');
   }).catch(notYet);
 })();
 
